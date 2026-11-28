@@ -1,0 +1,18 @@
+# PostgreSQL local opcional para desarrollo. Uso: copiar .env.example a .env y ejecutar
+#   docker compose up -d
+# Se expone en el puerto POSTGRES_PORT (por defecto 5433) para no chocar con un PostgreSQL ya instalado.
+services:
+  postgres:
+    image: postgres:17
+    container_name: agroruta-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agroruta}
+      POSTGRES_USER: ${POSTGRES_USER:-agroruta}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en .env}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - agroruta-pgdata:/var/lib/postgresql/data
+
+volumes:
+  agroruta-pgdata:
